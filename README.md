@@ -1,3 +1,32 @@
+# Sunnyca
+
+Sunnyca는 [Orca](https://github.com/stablyai/orca)를 기반으로 만든 개인용 데스크톱 프로젝트입니다. 원본 소스의 저작권과 [MIT 라이선스](LICENSE)를 유지합니다.
+
+## Windows에서 실행
+
+Node.js 24, `package.json`에 지정된 pnpm, Python 3, Visual Studio C++ Build Tools가 필요합니다. PowerShell에서 아래 명령으로 의존성을 설치합니다. 세부 환경은 [Orca 개발 안내](docs/development.md)를 참고하세요.
+
+```powershell
+$env:ORCA_PNPM_GLOBAL_VIRTUAL_STORE = '0'
+pnpm install --frozen-lockfile
+```
+
+저장소에서 [`sunnyca.cmd`](config/scripts/development/launch/sunnyca.cmd)를 실행합니다. 이 실행기는 Orca의 개발 빌드를 사용하며, Sunnyca의 설정과 작업 공간 목록은 `%APPDATA%\orca-dev-sunnyca`에 저장합니다.
+
+Sunnyca 터미널에서 Orca CLI를 사용하려면 `pnpm run build:cli`를 실행합니다.
+
+## 원본 업데이트
+
+`sunnyca` 브랜치에 개인 변경을 쌓고, 원본 변경이 필요할 때 아래 명령으로 병합합니다. `upstream`은 `stablyai/orca`, `origin`은 개인 GitHub 포크입니다.
+
+```powershell
+git switch sunnyca
+git fetch upstream
+git merge upstream/main
+```
+
+## 원본 프로젝트 안내
+
 <h1 align="center">
   <a href="https://orca.dev"><img src="resources/build/icon.png" alt="Orca" width="64" valign="middle" /></a> Orca
 </h1>

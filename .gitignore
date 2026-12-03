@@ -65,6 +65,7 @@ desktop.ini
 /.cache/typecheck/
 /.cache/fixtures/
 /.cache/check-changed.json
+/.cache/sunnyca-toolchain/
 
 *.log
 *.log.*
